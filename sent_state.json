@@ -3,6 +3,30 @@
     "CGV-PRIVATE:CGV 연남": {
       "alerted": false,
       "since": "2026-12-03T00:29:37+09:00"
+    },
+    "CGV-PRIVATE:CGV 영등포": {
+      "alerted": false,
+      "since": "2026-12-03T00:31:31+09:00"
+    },
+    "CGV:CGV 압구정": {
+      "alerted": false,
+      "since": "2026-12-03T00:30:55+09:00"
+    },
+    "CGV:CGV 영등포": {
+      "alerted": false,
+      "since": "2026-12-03T00:30:57+09:00"
+    },
+    "CGV:CGV 왕십리": {
+      "alerted": false,
+      "since": "2026-12-03T00:30:54+09:00"
+    },
+    "CGV:CGV 용산아이파크몰": {
+      "alerted": false,
+      "since": "2026-12-03T00:30:54+09:00"
+    },
+    "CGV:CGV 천호": {
+      "alerted": false,
+      "since": "2026-12-03T00:30:56+09:00"
     }
   },
   "sent": {}

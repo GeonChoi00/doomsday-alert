@@ -340,6 +340,32 @@ def _safe_url(url: str) -> str:
 # 2순위: 메가박스 돌비  (메가박스 극장별 상영시간표 JSON)
 # ────────────────────────────────────────────────────────────────────
 MEGABOX_API = "https://www.megabox.co.kr/on/oh/ohc/Brch/schedulePage.do"
+# 예매 오픈 직후엔 PC 홈페이지가 접속 폭주로 '시스템점검' 페이지로 튕기는 경우가 있음 → 모바일 웹을 먼저 사용
+MEGABOX_HOSTS = ["https://m.megabox.co.kr", "https://www.megabox.co.kr"]
+
+
+def _megabox_rows(brch: str, body: dict) -> list[dict]:
+    last_err = None
+    for host in MEGABOX_HOSTS:
+        try:
+            r = session.post(f"{host}/on/oh/ohc/Brch/schedulePage.do", json=body, timeout=25,
+                             allow_redirects=False, headers={
+                "User-Agent": UA_MOBILE if host.startswith("https://m.") else UA_DESKTOP,
+                "Accept": "application/json, text/javascript, */*; q=0.01",
+                "Content-Type": "application/json; charset=UTF-8",
+                "X-Requested-With": "XMLHttpRequest",
+                "Referer": f"{host}/theater/time?brchNo={brch}",
+            })
+            if r.status_code in (301, 302, 303, 307, 308):
+                raise RuntimeError(f"{host} → {r.headers.get('location')} 로 튕김 (접속 폭주/점검)")
+            r.raise_for_status()
+            data = r.json()
+            if str(data.get("statCd")) != "0":
+                raise RuntimeError(f"statCd={data.get('statCd')} msg={data.get('msg')}")
+            return (data.get("megaMap") or {}).get("movieFormList") or []
+        except Exception as e:  # noqa: BLE001  다음 주소로 재시도
+            last_err = e
+    raise RuntimeError(f"메가박스 모바일·PC 모두 실패: {last_err}")
 
 
 def check_megabox(theater: dict, dates: list[str]) -> list[Show]:
@@ -353,18 +379,7 @@ def check_megabox(theater: dict, dates: list[str]) -> list[Show]:
         try:
             body = {"masterType": "brch", "detailType": "area", "brchNo": brch, "brchNo1": brch,
                     "firstAt": "N", "crtDe": today, "playDe": d.replace("-", "")}
-            r = session.post(MEGABOX_API, json=body, timeout=25, headers={
-                "User-Agent": UA_DESKTOP,
-                "Accept": "application/json, text/javascript, */*; q=0.01",
-                "Content-Type": "application/json; charset=UTF-8",
-                "X-Requested-With": "XMLHttpRequest",
-                "Referer": f"https://www.megabox.co.kr/theater/time?brchNo={brch}",
-            })
-            r.raise_for_status()
-            data = r.json()
-            if str(data.get("statCd")) != "0":
-                raise RuntimeError(f"statCd={data.get('statCd')} msg={data.get('msg')}")
-            rows = (data.get("megaMap") or {}).get("movieFormList") or []
+            rows = _megabox_rows(brch, body)
         except Exception as e:  # noqa: BLE001
             errors.append(f"{d}: {e}")
             continue
@@ -385,8 +400,10 @@ def check_megabox(theater: dict, dates: list[str]) -> list[Show]:
             if mins is None or mins < min_mins:
                 continue
             rest, tot = row.get("restSeatCnt"), row.get("totSeatCnt")
+            if rest is not None and int(rest) <= 0:          # 매진 회차는 건너뜀 (취소표 생기면 그때 알림)
+                continue
             seats = f"잔여 {rest}/{tot}석" if rest is not None and tot else ""
-            url = f"https://www.megabox.co.kr/theater/time?brchNo={brch}"
+            url = f"https://m.megabox.co.kr/theater/time?brchNo={brch}"   # 모바일 웹 (앱/폰에서 바로 열림)
             shows.append(Show(kind, theater["name"], d, start, name,
                               hall=html.unescape(row.get("theabExpoNm") or ""),
                               link=url, book_url=url, seats=seats, min_label=min_label))

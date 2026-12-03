@@ -52,12 +52,13 @@ WEEKEND_NO_TIME_LIMIT = True       # True: 토·일 상영 회차는 시간 제�
 #   site_no  : CGV 극장코드 (예매 링크 생성용)
 #   naver_id : 네이버 플레이스 극장 ID  (m.place.naver.com/theater/<이 숫자>)
 #   min_time : 지점별 기준 시간 (None이면 MIN_START_TIME 사용)
+# ※ 12/3: 둠스데이는 국내 IMAX 상영 없음 → 전부 꺼둠
 CGV_IMAX_THEATERS = [
-    {"name": "CGV 왕십리",         "site_no": "0074", "naver_id": "12964379", "enabled": True, "min_time": None},
-    {"name": "CGV 용산아이파크몰", "site_no": "0013", "naver_id": "12298207", "enabled": True, "min_time": None},
-    {"name": "CGV 압구정",         "site_no": "0040", "naver_id": "12197890", "enabled": True, "min_time": None},
-    {"name": "CGV 천호",           "site_no": "0199", "naver_id": "36877562", "enabled": True, "min_time": None},
-    {"name": "CGV 영등포",         "site_no": "0059", "naver_id": "13141635", "enabled": True, "min_time": None},
+    {"name": "CGV 왕십리",         "site_no": "0074", "naver_id": "12964379", "enabled": False, "min_time": None},
+    {"name": "CGV 용산아이파크몰", "site_no": "0013", "naver_id": "12298207", "enabled": False, "min_time": None},
+    {"name": "CGV 압구정",         "site_no": "0040", "naver_id": "12197890", "enabled": False, "min_time": None},
+    {"name": "CGV 천호",           "site_no": "0199", "naver_id": "36877562", "enabled": False, "min_time": None},
+    {"name": "CGV 영등포",         "site_no": "0059", "naver_id": "13141635", "enabled": False, "min_time": None},
 ]
 
 # ── CGV 프라이빗 박스 ───────────────────────────────────────────────
@@ -76,14 +77,15 @@ CGV_PRIVATE_THEATERS = [
 #              둘 다 넣으면 어느 쪽이 열려도 알림 (알림 태그는 실제 열린 관 종류로 붙음)
 #   brch_no  : 메가박스 지점번호
 D = ["DBC", "DVA"]
+# ※ 12/3: 사용자 요청으로 돌비 알림 전부 꺼둠 (다시 켜려면 enabled를 True로)
 MEGABOX_THEATERS = [
-    {"name": "메가박스 코엑스",           "brch_no": "1351", "halls": D, "enabled": True, "min_time": None},  # 돌비 시네마
-    {"name": "메가박스 구의이스트폴",     "brch_no": "0090", "halls": D, "enabled": True, "min_time": None},  # 돌비 비전+애트모스
-    {"name": "메가박스 목동",             "brch_no": "1581", "halls": D, "enabled": True, "min_time": None},  # 돌비 비전+애트모스
-    {"name": "메가박스 상암월드컵경기장", "brch_no": "1211", "halls": D, "enabled": True, "min_time": None},  # 돌비 비전+애트모스
-    {"name": "메가박스 센트럴",           "brch_no": "1371", "halls": D, "enabled": True, "min_time": None},  # 11월 기준 돌비 회차 없음
-    {"name": "메가박스 하남스타필드",     "brch_no": "4651", "halls": D, "enabled": True, "min_time": None},  # 돌비 시네마
-    {"name": "메가박스 수원스타필드",     "brch_no": "0062", "halls": D, "enabled": True, "min_time": None},  # 돌비 비전+애트모스
+    {"name": "메가박스 코엑스",           "brch_no": "1351", "halls": D, "enabled": False, "min_time": None},  # 돌비 시네마
+    {"name": "메가박스 구의이스트폴",     "brch_no": "0090", "halls": D, "enabled": False, "min_time": None},  # 돌비 비전+애트모스
+    {"name": "메가박스 목동",             "brch_no": "1581", "halls": D, "enabled": False, "min_time": None},  # 돌비 비전+애트모스
+    {"name": "메가박스 상암월드컵경기장", "brch_no": "1211", "halls": D, "enabled": False, "min_time": None},  # 돌비 비전+애트모스
+    {"name": "메가박스 센트럴",           "brch_no": "1371", "halls": D, "enabled": False, "min_time": None},  # 11월 기준 돌비 회차 없음
+    {"name": "메가박스 하남스타필드",     "brch_no": "4651", "halls": D, "enabled": False, "min_time": None},  # 돌비 시네마
+    {"name": "메가박스 수원스타필드",     "brch_no": "0062", "halls": D, "enabled": False, "min_time": None},  # 돌비 비전+애트모스
     # 지점 추가 예시 (돌비 시네마):  수원AK플라자 "0052" / 남양주 스페이스원 "0019" / 송도 "4062"
 ]
 

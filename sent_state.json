@@ -1,31 +1,31 @@
 {
   "fail_since": {
     "MEGABOX:메가박스 구의이스트폴": {
-      "alerted": false,
+      "alerted": true,
       "since": "2026-12-03T16:00:30+09:00"
     },
     "MEGABOX:메가박스 목동": {
-      "alerted": false,
+      "alerted": true,
       "since": "2026-12-03T16:00:38+09:00"
     },
     "MEGABOX:메가박스 상암월드컵경기장": {
-      "alerted": false,
+      "alerted": true,
       "since": "2026-12-03T16:00:45+09:00"
     },
     "MEGABOX:메가박스 센트럴": {
-      "alerted": false,
+      "alerted": true,
       "since": "2026-12-03T16:00:52+09:00"
     },
     "MEGABOX:메가박스 수원스타필드": {
-      "alerted": false,
+      "alerted": true,
       "since": "2026-12-03T16:01:06+09:00"
     },
     "MEGABOX:메가박스 코엑스": {
-      "alerted": false,
+      "alerted": true,
       "since": "2026-12-03T16:00:23+09:00"
     },
     "MEGABOX:메가박스 하남스타필드": {
-      "alerted": false,
+      "alerted": true,
       "since": "2026-12-03T16:00:59+09:00"
     }
   },

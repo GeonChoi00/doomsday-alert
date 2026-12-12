@@ -1,14 +1,5 @@
 {
-  "fail_since": {
-    "CGV-PRIVATE:CGV 연남": {
-      "alerted": false,
-      "since": "2026-12-12T22:38:10+09:00"
-    },
-    "CGV-PRIVATE:CGV 영등포": {
-      "alerted": false,
-      "since": "2026-12-12T22:38:10+09:00"
-    }
-  },
+  "fail_since": {},
   "sent": {
     "DBC|메가박스 코엑스|2026-12-16|18:40|DOLBY CINEMA [Laser]": "2026-12-03T17:12:46+09:00",
     "DBC|메가박스 코엑스|2026-12-16|24:50|DOLBY CINEMA [Laser]": "2026-12-03T17:12:46+09:00",

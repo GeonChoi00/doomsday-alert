@@ -2,11 +2,11 @@
   "fail_since": {
     "CGV-PRIVATE:CGV 연남": {
       "alerted": false,
-      "since": "2026-12-16T20:13:15+09:00"
+      "since": "2026-12-16T20:18:14+09:00"
     },
     "CGV-PRIVATE:CGV 영등포": {
       "alerted": false,
-      "since": "2026-12-16T20:13:14+09:00"
+      "since": "2026-12-16T20:18:14+09:00"
     }
   },
   "sent": {
